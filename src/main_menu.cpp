@@ -451,7 +451,7 @@ void main_menu::init_strings()
     vMenuItems.emplace_back( pgettext( "Main Menu", "<W|w>orld" ) );
     vMenuItems.emplace_back( pgettext( "Main Menu", "T<u|U>torial Game" ) );
     vMenuItems.emplace_back( pgettext( "Main Menu", "Se<t|T>tings" ) );
-    vMenuItems.emplace_back( pgettext( "Main Menu", "H<e|E|?>lp" ) );
+    vMenuItems.emplace_back( pgettext( "Main Menu", "H<e|E>lp" ) ); // removed ? shortcut so we can see help_keybindings here
     vMenuItems.emplace_back( pgettext( "Main Menu", "<C|c>redits" ) );
 #if !defined(EMSCRIPTEN)
     vMenuItems.emplace_back( pgettext( "Main Menu", "<Q|q>uit" ) );
@@ -593,6 +593,9 @@ bool main_menu::opening_screen()
     ctxt.register_action( "MOUSE_MOVE" );
     ctxt.register_action( "SCROLL_UP" );
     ctxt.register_action( "SCROLL_DOWN" );
+
+    // show keybindings help for main menu
+    ctxt.register_action( "HELP_KEYBINDINGS");
 
     // for the menu shortcuts
     ctxt.register_action( "ANY_INPUT" );

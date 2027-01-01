@@ -694,7 +694,7 @@ action_id input_context::display_menu( const bool permit_execute_action )
     int highlight_row_index = -1;
     const auto redraw = [&]( ui_adaptor & ui ) {
         werase( w_help );
-        draw_border( w_help, BORDER_COLOR, _( "Keybindings" ), c_light_red );
+        draw_border( w_help, BORDER_COLOR, string_format( _( "Keybindings: %s" ), category ), c_light_red ); // show the current context in the title of help_keybindings
         draw_scrollbar( w_help, scroll_offset, display_height,
                         filtered_registered_actions.size(), point( 0, 7 ), c_white, true );
         fold_and_print( w_help, point( 2, 1 ), legwidth, c_white, legend );
